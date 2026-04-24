@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IP Geolocation Mapper</title>
+
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet/dist/leaflet.css" />
+
+    <link rel="stylesheet"
+          href="/static/styles.css">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="sidebar">
+        <h1>IP Locator</h1>
+
+        <input type="text"
+               id="ip"
+               placeholder="IP Address">
+
+        <input type="text"
+               id="device_name"
+               placeholder="Device Name">
+
+        <input type="text"
+               id="owner"
+               placeholder="Owner">
+
+        <input type="text"
+               id="operating_system"
+               placeholder="Operating System">
+
+        <textarea id="notes"
+                  placeholder="Notes"></textarea>
+
+       <select id="status">
+              <option value="trusted">Trusted</option>
+              <option value="suspicious">Suspicious</option>
+              <option value="unknown" selected>Unknown</option>
+       </select>
+
+        <button onclick="lookupIP()">
+            Locate Device
+        </button>
+
+        <div id="result"></div>
+    </div>
+
+    <div id="map"></div>
+
+</div>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script src="/static/app.js"></script>
+
+</body>
+</html>
