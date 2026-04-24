@@ -8,7 +8,7 @@ L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
 /*
 Store all markers here
 */
-const markers = [];
+const markers = {};
 
 
 async function lookupIP() {
@@ -122,3 +122,67 @@ async function lookupIP() {
         <p><b>Total Markers:</b> ${markers.length}</p>
     `;
 }
+
+async function refreshDevices() {
+
+    const response = await fetch('/devices');
+
+    const devices = await response.json();
+
+
+    devices.forEach(device => {
+
+        const lat = device.latitude;
+        const lon = device.longitude;
+
+        const ip = device.ip_address;
+
+
+        /*
+        Skip invalid coordinates
+        */
+        if (!lat || !lon) {
+            return;
+        }
+
+
+        /*
+        If marker already exists,
+        update it instead of creating new one
+        */
+        if (markers[ip]) {
+
+            markers[ip].setLatLng([lat, lon]);
+
+        } else {
+
+            /*
+            Create new marker
+            */
+            const marker = L.marker([lat, lon]).addTo(map);
+
+            marker.bindPopup(`
+                <b>${device.device_name || 'Unknown Device'}</b><br>
+                IP: ${device.ip_address}<br>
+                ${device.city}, ${device.region}<br>
+                ${device.country}<br>
+                ISP: ${device.isp}
+            `);
+
+            markers[ip] = marker;
+        }
+
+    });
+
+}
+
+/*
+Refresh every 5 seconds
+*/
+setInterval(refreshDevices, 5000);
+
+
+/*
+Initial load
+*/
+refreshDevices();

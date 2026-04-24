@@ -186,6 +186,25 @@ def history():
 
     return jsonify(rows)
 
+@app.route("/devices")
+def devices():
+
+    conn = sqlite3.connect(DATABASE)
+    conn.row_factory = sqlite3.Row
+
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        SELECT *
+        FROM lookups
+        ORDER BY id DESC
+    """)
+
+    devices = [dict(row) for row in cursor.fetchall()]
+
+    conn.close()
+
+    return jsonify(devices)
 
 # =====================================================
 # STARTUP
